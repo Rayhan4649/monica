@@ -424,6 +424,14 @@ class Contact extends VCardResource
     }
 
     /**
+     * Get all of the tags for the contact.
+     */
+    public function tags()
+    {
+        return $this->morphToMany(Tag::class, 'taggable');
+    }
+
+    /**
      * Get the name of the contact, according to the user preference.
      *
      * @return Attribute<string,never>

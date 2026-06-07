@@ -21,6 +21,8 @@ class Tag extends Model
         'vault_id',
         'name',
         'slug',
+        'tag_category',
+        'color',
     ];
 
     /**
@@ -51,5 +53,13 @@ class Tag extends Model
     public function feedItem(): MorphOne
     {
         return $this->morphOne(ContactFeedItem::class, 'feedable');
+    }
+
+    /**
+     * Get all of the contacts that are assigned this tag.
+     */
+    public function contacts()
+    {
+        return $this->morphedByMany(Contact::class, 'taggable');
     }
 }
